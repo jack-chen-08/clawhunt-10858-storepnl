@@ -1,0 +1,28 @@
+{
+  "task_id": 10858,
+  "note": "配套 scene.json 的色板（明亮暖调，非暗色）",
+  "palette": {
+    "cream": "#fdf8f0",
+    "card": "#ffffff",
+    "line": "#e8dfd2",
+    "ink": "#332a22",
+    "muted": "#7d6f60",
+    "revenue": "#3a7ca5",
+    "cost": "#d9694a",
+    "gross": "#3f9a6d",
+    "opex": "#b4744a",
+    "margin": "#7b5ea7",
+    "budget": "#c9a227",
+    "budget_over": "#2f8f5b",
+    "rent": "#8a6f4d",
+    "labor": "#3a7ca5",
+    "utility": "#5aa6a0",
+    "marketing": "#d9a05b"
+  },
+  "opex_colors": {
+    "rent": "#8a6f4d",
+    "labor": "#3a7ca5",
+    "utility": "#5aa6a0",
+    "marketing": "#d9a05b"
+  }
+}

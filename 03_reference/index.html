@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青禾食堂 · 连锁门店月度损益看板</title>
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="15" fill="#3f9a6d"/><path d="M9 19c3-9 8-9 11 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="13.5" cy="12.5" r="1.6" fill="#fff"/></svg>
+      </span>
+      <div>
+        <h1>青禾食堂 · 门店月度损益看板</h1>
+        <p class="sub">Profit &amp; Loss · 收入 / 成本 / 毛利 / 费用 / 预算达成 · <span class="note" data-testid="data-note">合成数据，非真实财务数据</span></p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="seg" role="group" aria-label="月份范围">
+        <button type="button" data-testid="range-6m" data-range="6m" aria-pressed="true">近 6 个月</button>
+        <button type="button" data-testid="range-12m" data-range="12m" aria-pressed="false">近 12 个月</button>
+      </div>
+      <label class="picker">
+        <span>门店</span>
+        <select data-testid="store-filter" aria-label="门店筛选"></select>
+      </label>
+    </div>
+  </header>
+
+  <section class="kpis" data-testid="kpi-row" aria-label="关键指标"></section>
+
+  <section class="charts">
+    <article class="card" data-testid="card-waterfall">
+      <div class="card-hd">
+        <h2>毛利瀑布</h2>
+        <p class="hint" data-testid="waterfall-scope"></p>
+      </div>
+      <div id="waterfall" data-chart="waterfall"></div>
+      <p class="foot" data-testid="waterfall-foot"></p>
+    </article>
+
+    <article class="card" data-testid="card-margin">
+      <div class="card-hd">
+        <h2>毛利率走势</h2>
+        <p class="hint">毛利率 =（收入 − 成本）÷ 收入，不含费用</p>
+      </div>
+      <div id="margins" data-chart="margin-line"></div>
+    </article>
+  </section>
+
+  <section class="charts">
+    <article class="card" data-testid="card-opex">
+      <div class="card-hd">
+        <h2>费用构成（按月）</h2>
+        <p class="hint">房租 / 人力 / 水电 / 营销，单位：元</p>
+      </div>
+      <div id="opex" data-chart="expense-stack"></div>
+    </article>
+
+    <article class="card" data-testid="card-budget">
+      <div class="card-hd">
+        <h2>预算达成率</h2>
+        <p class="hint">实际收入 ÷ 预算收入（%），满格 100%</p>
+      </div>
+      <div id="budgets" data-chart="budget-bars"></div>
+    </article>
+  </section>
+
+  <section class="card table-card" data-testid="card-detail">
+    <div class="card-hd">
+      <h2>门店损益明细</h2>
+      <p class="hint">点表头排序（数值列首次降序、门店列首次升序）；毛利率不含费用</p>
+    </div>
+    <div class="table-wrap">
+      <table data-testid="detail-table" aria-label="门店损益明细">
+        <thead><tr id="detail-head"></tr></thead>
+        <tbody id="detail-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="foot-note">
+    口径：毛利率 =(收入−成本)÷收入（费用不摊进毛利）；经营利润 = 毛利−费用合计；预算达成率 = 实际收入÷预算收入，单位 %。
+    金额单位人民币元，比率保留 1 位小数。数据为合成示例，不可用于真实经营决策。
+  </footer>
+</div>
+
+<div id="tooltip" data-testid="tooltip" class="tooltip" role="status" aria-hidden="true"></div>
+
+<script src="src/data.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

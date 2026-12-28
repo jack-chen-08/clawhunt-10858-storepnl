@@ -1,0 +1,190 @@
+{
+  "schema": "source-manifest/1",
+  "task_id": 10858,
+  "task": "B1 Visual Coding · 财务报表·数据看板·中等 · 连锁门店月度损益（P&L）看板",
+  "generated_at": "2026-12-28T22:17:16",
+  "file_count": 36,
+  "total_bytes": 2123191,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 93,
+      "sha256": "43baa361a60ecca84168440b723eee3a55c32886f201d65bd2c5444b6c6a510c"
+    },
+    {
+      "path": "01_requirement/原始需求.md",
+      "bytes": 5964,
+      "sha256": "0a63c9e29060652ec2c91a257e235d82e665a4f5b9ff522c821dd551e32890bb"
+    },
+    {
+      "path": "02_inputs/REPRO.md",
+      "bytes": 3487,
+      "sha256": "1da59b50f128feb9d2b2f1fde031ecddf9e8fe7f2201cacd7469aae5beae13a9"
+    },
+    {
+      "path": "02_inputs/data.csv",
+      "bytes": 5137,
+      "sha256": "3839f4ca09ee14386dec727f923d11dfe6ddb03f6131c6ad2c3f22c35e7ae021"
+    },
+    {
+      "path": "02_inputs/data.json",
+      "bytes": 16266,
+      "sha256": "0160e6f9cf1ca82d7de1cc79f94535038b2c2e70c60d609b80a34d7b65c957e1"
+    },
+    {
+      "path": "02_inputs/palette.json",
+      "bytes": 629,
+      "sha256": "faad77b8a887921c033ce7f554ab8460735cbc767a7666f18defa6104efa88e6"
+    },
+    {
+      "path": "02_inputs/scene.json",
+      "bytes": 24324,
+      "sha256": "9c9b15d958945c9fa33ec267937e1755dd99d431469abfc13d10b6e5dc437201"
+    },
+    {
+      "path": "02_inputs/tools/gen_inputs.py",
+      "bytes": 12174,
+      "sha256": "9315be05d449ba2173b3cb0cb9dc0c28a346a53c0c40a3d85dd9c146ecbb6e6f"
+    },
+    {
+      "path": "02_inputs/参考图/01_总览_近6月_全部门店.png",
+      "bytes": 232358,
+      "sha256": "78c3d5c153eff8ec2c84c5049bf23b5c39cd6b7737ba4d5a0c01d3adf1bf5c28"
+    },
+    {
+      "path": "02_inputs/参考图/02_门店筛选_文华路店_近6月.png",
+      "bytes": 192996,
+      "sha256": "2df1b8fb66da5482c4ac6eb795bd4ee27c2a871f783a71a7c3aa85e13d07a516"
+    },
+    {
+      "path": "02_inputs/参考图/03_近12月_全部门店.png",
+      "bytes": 239945,
+      "sha256": "9e507b302ea261a7478f77429c343c3dde0b5e8930a4280472e25b57c149ec4e"
+    },
+    {
+      "path": "02_inputs/参考图/04_hover_瀑布提示.png",
+      "bytes": 190308,
+      "sha256": "bcd97f0a2262555449bd0f6fdbad6f0a7a91fc9b1cf83add9ae5b83de55ba975"
+    },
+    {
+      "path": "02_inputs/设计稿_损益看板.md",
+      "bytes": 10252,
+      "sha256": "28d79d3586ac97ebbbf9905eed550b6f03bedc930acbb1360e02ff6cf3c77336"
+    },
+    {
+      "path": "03_reference/BUILD.md",
+      "bytes": 3239,
+      "sha256": "8f55a1934bb8040e00fe8b670b381ed5e11840d5295541b57db249baeddd6d42"
+    },
+    {
+      "path": "03_reference/index.html",
+      "bytes": 3759,
+      "sha256": "c1826801c801cdfa2b11c2cc65a5436c3ecc95740c3892e565b58bcf8fa8eb1e"
+    },
+    {
+      "path": "03_reference/src/app.js",
+      "bytes": 22282,
+      "sha256": "92e1cc35fcf20f7300f5cd7f12ff37f449ec8d7211583288f98c943b051714f2"
+    },
+    {
+      "path": "03_reference/src/data.js",
+      "bytes": 20799,
+      "sha256": "a62b513fbeb37301b3fa0df5bf4828243fdfe92a523a40a973a99ff8bd364eb3"
+    },
+    {
+      "path": "03_reference/src/styles.css",
+      "bytes": 5749,
+      "sha256": "391948759a4c46a97e6e01a65547d747c6cdff050817981c03b67529e88a38d9"
+    },
+    {
+      "path": "04_rubric/check_reference.py",
+      "bytes": 33629,
+      "sha256": "ec08073bb1db5da203f412e62367bcd5d7c27268a3e8c07315d88664f857fc5c"
+    },
+    {
+      "path": "04_rubric/rubric.md",
+      "bytes": 7280,
+      "sha256": "5943e96c9f2c9eb1e4a979f8a4985743e2e1cfeacc4cc49b6400f7a59f575f1b"
+    },
+    {
+      "path": "05_license/LICENSE",
+      "bytes": 1496,
+      "sha256": "4842bc039818e1092accb9be102154735d78b0ff4546f9086dbe5cebdc60f901"
+    },
+    {
+      "path": "05_license/来源说明.md",
+      "bytes": 4109,
+      "sha256": "53fb071c5da86161dd539effb6d3e49d8dcbdd7e0ae677471111251c948a301e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4917,
+      "sha256": "19d91690a11d966c666fbc6c83836b5e6d71a3e9fafd3059dd411986457740c5"
+    },
+    {
+      "path": "RUN_LOG.md",
+      "bytes": 5196,
+      "sha256": "cea3e9ded63edb8c4fd15c46f87e7c9eda341b29b4e31405daeb2a853f85dcc5"
+    },
+    {
+      "path": "evidence/negatives.txt",
+      "bytes": 3208,
+      "sha256": "3ad9247a3a6fc9ac25017340ea805dd387ff283ffc11d458dcacd590c66f3e23"
+    },
+    {
+      "path": "evidence/run_evidence.sh",
+      "bytes": 2353,
+      "sha256": "db81e37e847e947b58706c71a7dd0abaa593f077e3bfa62414a88fb4d05ef4b7"
+    },
+    {
+      "path": "evidence/shots/ref_01_6m_all.png",
+      "bytes": 232358,
+      "sha256": "78c3d5c153eff8ec2c84c5049bf23b5c39cd6b7737ba4d5a0c01d3adf1bf5c28"
+    },
+    {
+      "path": "evidence/shots/ref_02_6m_S03.png",
+      "bytes": 192996,
+      "sha256": "2df1b8fb66da5482c4ac6eb795bd4ee27c2a871f783a71a7c3aa85e13d07a516"
+    },
+    {
+      "path": "evidence/shots/ref_03_12m_all.png",
+      "bytes": 239945,
+      "sha256": "9e507b302ea261a7478f77429c343c3dde0b5e8930a4280472e25b57c149ec4e"
+    },
+    {
+      "path": "evidence/shots/ref_04_hover.png",
+      "bytes": 190308,
+      "sha256": "83ec89648fc8e6c5a75312693797071d5739e035cc18b4e311f209fd31a855d8"
+    },
+    {
+      "path": "evidence/shots/ref_05_viewport_6m.png",
+      "bytes": 183077,
+      "sha256": "c4377b9747a2336cbe15f5c2082dda82c30b56cc78b9e8849983672d4f08e8ec"
+    },
+    {
+      "path": "evidence/verify_reference.json",
+      "bytes": 9570,
+      "sha256": "52273eeb13fb43d89ca3b52af70a440b5e88b9417484fc6058f70cc835b8b00d"
+    },
+    {
+      "path": "evidence/verify_reference.txt",
+      "bytes": 6935,
+      "sha256": "3373dff4c08e0b7f5341335724171a3505569df835bc0ea2531f0d67f7985575"
+    },
+    {
+      "path": "evidence/verify_run.txt",
+      "bytes": 9915,
+      "sha256": "2efd93e04768ce100613ecd56960e422b4df53733be5c699009d0122d88118db"
+    },
+    {
+      "path": "make_manifest.py",
+      "bytes": 1535,
+      "sha256": "dd39e7e7d66b6f623c95ecc28135acfdfaa997140650e5be37a97ebc95cfc358"
+    },
+    {
+      "path": "verify_sources.py",
+      "bytes": 4603,
+      "sha256": "57983d036af68863f0192683471d6909b3adf0ffe6f725cce9c4ab505c403562"
+    }
+  ]
+}

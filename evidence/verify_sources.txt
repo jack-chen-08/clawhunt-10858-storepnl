@@ -1,0 +1,6 @@
+checked=33 bad=0
+manifest files=33 missing=0 mismatch=0 extra=0
+清单文件数：33
+清单总字节：2109871
+磁盘实际文件：33（与清单逐条一致；source-manifest.json 与 evidence/verify_sources.txt 属自引用豁免）
+MANIFEST OK

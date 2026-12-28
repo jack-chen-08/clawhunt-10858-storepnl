@@ -1,0 +1,112 @@
+# 10858 青禾食堂 · 门店月度损益看板 —— 证据落盘
+date=2026-12-28T22:11:28+08:00
+note=evidence 落盘不含 git sha（避免提交后清单漂移）
+pwd=/home/ubuntuuser/work/b5/won/10858/pkg
+host=DESKTOP-Q4K1IK5 user=ubuntuuser
+python=Python 3.13.18
+playwright=Version 1.66.0
+
+## 1. 参考成品文件
+-rw------- 1 ubuntuuser ubuntuuser  3759 Dec 28 21:55 03_reference/index.html
+-rw------- 1 ubuntuuser ubuntuuser 22282 Dec 28 21:57 03_reference/src/app.js
+-rw-r--r-- 1 ubuntuuser ubuntuuser 20799 Dec 28 22:05 03_reference/src/data.js
+-rw------- 1 ubuntuuser ubuntuuser  5749 Dec 28 22:04 03_reference/src/styles.css
+外链扫描（应为 0 行）：
+  (none)
+
+## 2. http.server 真实请求日志（127.0.0.1:8187）
+GET /index.html -> 200
+GET /src/styles.css -> 200
+GET /src/data.js -> 200
+GET /src/app.js -> 200
+  srv| 127.0.0.1 - - [28/Dec/2026 22:11:29] "GET /index.html HTTP/1.1" 200 -
+  srv| 127.0.0.1 - - [28/Dec/2026 22:11:29] "GET /src/styles.css HTTP/1.1" 200 -
+  srv| 127.0.0.1 - - [28/Dec/2026 22:11:29] "GET /src/data.js HTTP/1.1" 200 -
+  srv| 127.0.0.1 - - [28/Dec/2026 22:11:29] "GET /src/app.js HTTP/1.1" 200 -
+
+## 3. 连跑两轮 check_reference.py（32 条断言）
+
+### round 1  start=2026-12-28T22:11:29+08:00
+exit=0  end=2026-12-28T22:11:34+08:00
+10858 门店月度损益看板 · 参考成品验收  2026-12-28T22:11:29+08:00
+ref = /home/ubuntuuser/work/b5/won/10858/pkg/03_reference
+[PASS] V1   五大区块齐备：KPI 5 卡 / 瀑布 5 柱 / 折线 6 点 / 堆叠 24 段 / 预算条 6 行 / 表头 8 列
+[PASS] V2   1440×900 无横向溢出（scrollWidth≤1440），KPI 行与瀑布图在首屏（bottom≤900）
+[PASS] V3   首屏真截图唯一色数 ≥ 24（非单色/非纯线框）
+[PASS] V4   明亮暖调：平均亮度 ≥ 200 且 R>G>B（非暗色大屏风）
+[PASS] V5   运行期零控制台错误/警告、零页外请求（全部资源同源 127.0.0.1）
+[PASS] V6   图表现场内联 SVG（≥3 个）、无 <img>/<canvas>、无外链资源、tooltip 初始隐藏
+[PASS] F1   默认态：近 6 个月（aria-pressed 互斥）、全部门店、折线 6 点、堆叠 24 段
+[PASS] F2   范围切换 6m→12m→6m：点数 12/48 段→回 6/24，KPI 随之变化，aria-pressed 互斥
+[PASS] F3   门店下拉 7 项（全部门店+6 店）；选 S03 后明细表 1 行、进度条仍 6 行且仅 S03 高亮
+[PASS] F4   点「毛利率」表头：首次降序（aria-sort=descending+▼），再点升序（ascending+▲），行序反向
+[PASS] F5   点「门店」表头：首次升序、再点降序；按门店名 Unicode 码位序（可跨环境复算）
+[PASS] F6   悬停瀑布首柱→tooltip 可见且含「营业收入」与 ¥17,551,490；移开→隐藏
+[PASS] F7   悬停折线点→含月份与毛利率百分比；悬停堆叠段→含费用项名（房租/人力/水电/营销）
+[PASS] F8   window.Dashboard.getState() 契约字段齐备（9 顶层 + 9 KPI）且与 DOM data-value 一致
+[PASS] Q1   默认 KPI 营业收入 == scene 6 个月全店复算 17,551,490（容差 0.5 元）
+[PASS] Q2   默认 KPI 营业成本 == scene 复算 10,571,854（容差 0.5 元）
+[PASS] Q3   口径陷阱①：毛利 = 收入 − 成本（严格相等 6,979,636），且 ≠ 收入−成本−费用（费用不摊进毛利）
+[PASS] Q4   口径陷阱②：毛利率 =(收入−成本)/收入×100=39.7666（容差 0.001），且 ≠ 含费用口径（10.8%），文本 39.8%
+[PASS] Q5   口径陷阱③：预算达成率 = 实际/预算×100=98.4075（单位 %，非小数/倍数），文本 98.4% 带 %
+[PASS] Q6   瀑布 5 柱顺序与符号：(+收入, −成本, +毛利, −费用合计, +经营利润) 逐柱等于复算值
+[PASS] Q7   瀑布几何：每柱 data-start/data-end 按累计口径衔接（成本从收入降到毛利，费用从毛利降到经营利润）
+[PASS] Q8   堆叠柱 6 月×4 段，每月 4 段之和 == 该月全店费用合计（逐月对拍，容差 1 元）
+[PASS] Q9   折线 6 点：月份 2026-07…12，逐点值 == 各月毛利率（容差 0.05pp），x 等距递增
+[PASS] Q10  预算进度条 6 店：rate == 各店实际/预算×100（容差 0.05），条宽 = min(rate,100)，超 100% 文本仍显示真实值（103.8%）
+[PASS] Q11  明细表 6 行×8 列逐格对拍：金额=复算（严格），比率=复算（容差 0.06pp）
+[PASS] Q12  数字格式：金额千分位 ¥1,234,567、比率一位小数 12.3%（明细表 48 格全量正则）
+[PASS] Q13  单店筛选 S03：KPI 收入/成本/毛利/毛利率/预算达成率 == 该店 6 个月复算（2,469,220 / 37.9% / 91.4%）
+[PASS] Q14  近 12 个月全店：KPI 收入 == 33,624,490（≠ 6 个月值），毛利率 39.7%
+[PASS] Q15  近 12 个月：折线 12 点逐月对拍、堆叠 12 组 48 段逐月求和 == 全店费用合计
+[PASS] Q16  排序单调性：毛利率降序时逐行非增、升序时逐行非减（6 行真值，非视觉观感）
+[PASS] Q17  反规避：排序只改行序——KPI 收入、瀑布首柱、行数均不变（排序不得触及筛选/汇总）
+[PASS] Q18  合规：页面含「合成数据，非真实财务数据」声明；且不含账龄/应收/回款/坏账等串案词（与同批 10851 严格区分）
+SUMMARY: passed 32/32 | failed 0 | V=6 F=8 Q=18 | browser=chromium-headless viewport=1440x900 | date=2026-12-28T22:11:29+08:00
+
+### round 2  start=2026-12-28T22:11:34+08:00
+exit=0  end=2026-12-28T22:11:39+08:00
+10858 门店月度损益看板 · 参考成品验收  2026-12-28T22:11:34+08:00
+ref = /home/ubuntuuser/work/b5/won/10858/pkg/03_reference
+[PASS] V1   五大区块齐备：KPI 5 卡 / 瀑布 5 柱 / 折线 6 点 / 堆叠 24 段 / 预算条 6 行 / 表头 8 列
+[PASS] V2   1440×900 无横向溢出（scrollWidth≤1440），KPI 行与瀑布图在首屏（bottom≤900）
+[PASS] V3   首屏真截图唯一色数 ≥ 24（非单色/非纯线框）
+[PASS] V4   明亮暖调：平均亮度 ≥ 200 且 R>G>B（非暗色大屏风）
+[PASS] V5   运行期零控制台错误/警告、零页外请求（全部资源同源 127.0.0.1）
+[PASS] V6   图表现场内联 SVG（≥3 个）、无 <img>/<canvas>、无外链资源、tooltip 初始隐藏
+[PASS] F1   默认态：近 6 个月（aria-pressed 互斥）、全部门店、折线 6 点、堆叠 24 段
+[PASS] F2   范围切换 6m→12m→6m：点数 12/48 段→回 6/24，KPI 随之变化，aria-pressed 互斥
+[PASS] F3   门店下拉 7 项（全部门店+6 店）；选 S03 后明细表 1 行、进度条仍 6 行且仅 S03 高亮
+[PASS] F4   点「毛利率」表头：首次降序（aria-sort=descending+▼），再点升序（ascending+▲），行序反向
+[PASS] F5   点「门店」表头：首次升序、再点降序；按门店名 Unicode 码位序（可跨环境复算）
+[PASS] F6   悬停瀑布首柱→tooltip 可见且含「营业收入」与 ¥17,551,490；移开→隐藏
+[PASS] F7   悬停折线点→含月份与毛利率百分比；悬停堆叠段→含费用项名（房租/人力/水电/营销）
+[PASS] F8   window.Dashboard.getState() 契约字段齐备（9 顶层 + 9 KPI）且与 DOM data-value 一致
+[PASS] Q1   默认 KPI 营业收入 == scene 6 个月全店复算 17,551,490（容差 0.5 元）
+[PASS] Q2   默认 KPI 营业成本 == scene 复算 10,571,854（容差 0.5 元）
+[PASS] Q3   口径陷阱①：毛利 = 收入 − 成本（严格相等 6,979,636），且 ≠ 收入−成本−费用（费用不摊进毛利）
+[PASS] Q4   口径陷阱②：毛利率 =(收入−成本)/收入×100=39.7666（容差 0.001），且 ≠ 含费用口径（10.8%），文本 39.8%
+[PASS] Q5   口径陷阱③：预算达成率 = 实际/预算×100=98.4075（单位 %，非小数/倍数），文本 98.4% 带 %
+[PASS] Q6   瀑布 5 柱顺序与符号：(+收入, −成本, +毛利, −费用合计, +经营利润) 逐柱等于复算值
+[PASS] Q7   瀑布几何：每柱 data-start/data-end 按累计口径衔接（成本从收入降到毛利，费用从毛利降到经营利润）
+[PASS] Q8   堆叠柱 6 月×4 段，每月 4 段之和 == 该月全店费用合计（逐月对拍，容差 1 元）
+[PASS] Q9   折线 6 点：月份 2026-07…12，逐点值 == 各月毛利率（容差 0.05pp），x 等距递增
+[PASS] Q10  预算进度条 6 店：rate == 各店实际/预算×100（容差 0.05），条宽 = min(rate,100)，超 100% 文本仍显示真实值（103.8%）
+[PASS] Q11  明细表 6 行×8 列逐格对拍：金额=复算（严格），比率=复算（容差 0.06pp）
+[PASS] Q12  数字格式：金额千分位 ¥1,234,567、比率一位小数 12.3%（明细表 48 格全量正则）
+[PASS] Q13  单店筛选 S03：KPI 收入/成本/毛利/毛利率/预算达成率 == 该店 6 个月复算（2,469,220 / 37.9% / 91.4%）
+[PASS] Q14  近 12 个月全店：KPI 收入 == 33,624,490（≠ 6 个月值），毛利率 39.7%
+[PASS] Q15  近 12 个月：折线 12 点逐月对拍、堆叠 12 组 48 段逐月求和 == 全店费用合计
+[PASS] Q16  排序单调性：毛利率降序时逐行非增、升序时逐行非减（6 行真值，非视觉观感）
+[PASS] Q17  反规避：排序只改行序——KPI 收入、瀑布首柱、行数均不变（排序不得触及筛选/汇总）
+[PASS] Q18  合规：页面含「合成数据，非真实财务数据」声明；且不含账龄/应收/回款/坏账等串案词（与同批 10851 严格区分）
+SUMMARY: passed 32/32 | failed 0 | V=6 F=8 Q=18 | browser=chromium-headless viewport=1440x900 | date=2026-12-28T22:11:34+08:00
+
+## 4. 留证截图
+total 1024
+-rw-r--r-- 1 ubuntuuser ubuntuuser 232358 Dec 28 22:11 ref_01_6m_all.png
+-rw-r--r-- 1 ubuntuuser ubuntuuser 192996 Dec 28 22:11 ref_02_6m_S03.png
+-rw-r--r-- 1 ubuntuuser ubuntuuser 239945 Dec 28 22:11 ref_03_12m_all.png
+-rw-r--r-- 1 ubuntuuser ubuntuuser 190308 Dec 28 22:11 ref_04_hover.png
+-rw-r--r-- 1 ubuntuuser ubuntuuser 183077 Dec 28 22:11 ref_05_viewport_6m.png
+done=2026-12-28T22:11:39+08:00
